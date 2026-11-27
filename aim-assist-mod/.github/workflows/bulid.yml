@@ -8,7 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+    defaults:
+      run:
+        working-directory: aim-assist-mod
+
     steps:
     - uses: actions/checkout@v4
     
@@ -31,5 +34,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: aim-assist-mod
-        path: build/libs/*.jar
+        path: aim-assist-mod/build/libs/*.jar
         retention-days: 30
